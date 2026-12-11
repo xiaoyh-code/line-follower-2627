@@ -1,0 +1,1003 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Bristol Bay red king crab sorting module">
+  <compiler angle="radian" autolimits="true" balanceinertia="true" />
+  <option timestep="0.005" integrator="implicitfast" gravity="0 0 -9.81" />
+  <statistic center="0 0 0.67" extent="1.5" />
+  <visual>
+    <global azimuth="125" elevation="-18" offwidth="2592" offheight="1944" />
+    <map znear="0.002" zfar="16" shadowscale="0.75" />
+    <quality shadowsize="2048" />
+  </visual>
+  <default>
+    <geom group="0" contype="0" conaffinity="0" friction="0.65 0.015 0.001" />
+    <default class="support">
+      <geom contype="1" conaffinity="2" margin="0.0001" />
+    </default>
+    <default class="crab_contact">
+      <geom group="4" contype="2" conaffinity="1" rgba="0 0 0 0" margin="0.0001" />
+    </default>
+  <default class="so101">
+      <joint damping="1" frictionloss="0.1" armature="0.005" />
+      <position kp="50" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom group="3" condim="3" />
+      </default>
+      <default class="collision_gripper">
+        <geom group="3" condim="6" friction="1 5e-3 5e-4" solref="0.01 1" priority="1" rgba="1.0 0 0 1.0" mass="0" />
+      </default>
+      <default class="collision_gripper_mesh">
+        <geom group="4" condim="6" friction="1 5e-3 5e-4" solref="0.01 1" priority="1" rgba="1.0 0 0 1.0" mass="0" />
+      </default>
+    </default>
+
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0" />
+      <joint damping="0.60" frictionloss="0.052" armature="0.028" />
+      
+      <position kp="998.22" kv="2.731" forcerange="-2.94 2.94" />
+    </default>
+
+    <default class="backlash">
+      
+      <joint damping="0.01" frictionloss="0" armature="0.01" limited="true" range="-0.0087267 0.0087267" />
+    </default>
+  </default>
+  <asset>
+    <material name="steel" rgba="0.49 0.57 0.59 1" specular="0.36" shininess="0.35" />
+    <material name="steel_bright" rgba="0.72 0.76 0.76 1" specular="0.36" shininess="0.35" />
+    <material name="edge_steel" rgba="0.36 0.43 0.44 1" specular="0.36" shininess="0.35" />
+    <material name="dark_metal" rgba="0.16 0.22 0.23 1" specular="0.2" shininess="0.16" />
+    <material name="instrument" rgba="0.09 0.145 0.16 1" specular="0.2" shininess="0.16" />
+    <material name="bearing" rgba="0.14 0.25 0.25 1" specular="0.2" shininess="0.16" />
+    <material name="roller" rgba="0.42 0.48 0.46 1" specular="0.2" shininess="0.16" />
+    <material name="clear_pu" rgba="0.27 0.72 0.68 0.2" specular="0.2" shininess="0.16" />
+    <material name="belt_teal" rgba="0.13 0.31 0.29 1" specular="0.2" shininess="0.16" />
+    <material name="teal" rgba="0.075 0.4 0.38 1" specular="0.2" shininess="0.16" />
+    <material name="ochre" rgba="0.88 0.44 0.15 1" specular="0.2" shininess="0.16" />
+    <material name="rubber" rgba="0.045 0.06 0.062 1" specular="0.2" shininess="0.16" />
+    <material name="light_teal" rgba="0.32 0.83 0.7 1" specular="0.2" shininess="0.16" />
+    <material name="diffuser" rgba="0.93 0.96 0.9 1" specular="0.2" shininess="0.16" />
+    <material name="calibration" rgba="0.07 0.08 0.08 1" specular="0.2" shininess="0.16" />
+    <material name="pocket" rgba="0.46 0.56 0.52 1" specular="0.2" shininess="0.16" />
+    <material name="deck" rgba="0.65 0.67 0.63 1" specular="0.2" shininess="0.16" />
+    <material name="deck_seam" rgba="0.5 0.53 0.51 1" specular="0.2" shininess="0.16" />
+    <mesh name="Carapace_solid_shell" file="assets/Carapace_solid_shell.msh" />
+    <texture name="tex_Carapace_solid_shell" type="2d" file="assets/Carapace_solid_shell.png" />
+    <material name="mat_Carapace_solid_shell" texture="tex_Carapace_solid_shell" specular="0.27" shininess="0.24" />
+    <mesh name="Carapace_spines_and_tubercles" file="assets/Carapace_spines_and_tubercles.msh" />
+    <texture name="tex_Carapace_spines_and_tubercles" type="2d" file="assets/Carapace_spines_and_tubercles.png" />
+    <material name="mat_Carapace_spines_and_tubercles" texture="tex_Carapace_spines_and_tubercles" specular="0.27" shininess="0.24" />
+    <mesh name="Ventral_plates_and_tucked_P5" file="assets/Ventral_plates_and_tucked_P5.msh" />
+    <texture name="tex_Ventral_plates_and_tucked_P5" type="2d" file="assets/Ventral_plates_and_tucked_P5.png" />
+    <material name="mat_Ventral_plates_and_tucked_P5" texture="tex_Ventral_plates_and_tucked_P5" specular="0.27" shininess="0.24" />
+    <mesh name="Rostrum_mouthparts_and_antennae" file="assets/Rostrum_mouthparts_and_antennae.msh" />
+    <texture name="tex_Rostrum_mouthparts_and_antennae" type="2d" file="assets/Rostrum_mouthparts_and_antennae.png" />
+    <material name="mat_Rostrum_mouthparts_and_antennae" texture="tex_Rostrum_mouthparts_and_antennae" specular="0.27" shininess="0.24" />
+    <mesh name="Corneas" file="assets/Corneas.msh" />
+    <texture name="tex_Corneas" type="2d" file="assets/Corneas.png" />
+    <material name="mat_Corneas" texture="tex_Corneas" specular="0.27" shininess="0.24" />
+    <mesh name="L_cheliped_cutter" file="assets/L_cheliped_cutter.msh" />
+    <texture name="tex_L_cheliped_cutter" type="2d" file="assets/L_cheliped_cutter.png" />
+    <material name="mat_L_cheliped_cutter" texture="tex_L_cheliped_cutter" specular="0.27" shininess="0.24" />
+    <mesh name="L_walking_leg_1" file="assets/L_walking_leg_1.msh" />
+    <texture name="tex_L_walking_leg_1" type="2d" file="assets/L_walking_leg_1.png" />
+    <material name="mat_L_walking_leg_1" texture="tex_L_walking_leg_1" specular="0.27" shininess="0.24" />
+    <mesh name="L_walking_leg_2" file="assets/L_walking_leg_2.msh" />
+    <texture name="tex_L_walking_leg_2" type="2d" file="assets/L_walking_leg_2.png" />
+    <material name="mat_L_walking_leg_2" texture="tex_L_walking_leg_2" specular="0.27" shininess="0.24" />
+    <mesh name="L_walking_leg_3" file="assets/L_walking_leg_3.msh" />
+    <texture name="tex_L_walking_leg_3" type="2d" file="assets/L_walking_leg_3.png" />
+    <material name="mat_L_walking_leg_3" texture="tex_L_walking_leg_3" specular="0.27" shininess="0.24" />
+    <mesh name="R_cheliped_crusher" file="assets/R_cheliped_crusher.msh" />
+    <texture name="tex_R_cheliped_crusher" type="2d" file="assets/R_cheliped_crusher.png" />
+    <material name="mat_R_cheliped_crusher" texture="tex_R_cheliped_crusher" specular="0.27" shininess="0.24" />
+    <mesh name="R_walking_leg_1" file="assets/R_walking_leg_1.msh" />
+    <texture name="tex_R_walking_leg_1" type="2d" file="assets/R_walking_leg_1.png" />
+    <material name="mat_R_walking_leg_1" texture="tex_R_walking_leg_1" specular="0.27" shininess="0.24" />
+    <mesh name="R_walking_leg_2" file="assets/R_walking_leg_2.msh" />
+    <texture name="tex_R_walking_leg_2" type="2d" file="assets/R_walking_leg_2.png" />
+    <material name="mat_R_walking_leg_2" texture="tex_R_walking_leg_2" specular="0.27" shininess="0.24" />
+    <mesh name="R_walking_leg_3" file="assets/R_walking_leg_3.msh" />
+    <texture name="tex_R_walking_leg_3" type="2d" file="assets/R_walking_leg_3.png" />
+    <material name="mat_R_walking_leg_3" texture="tex_R_walking_leg_3" specular="0.27" shininess="0.24" />
+  <mesh file="assets/waveshare_mounting_plate_so101_v2.stl" />
+    <mesh file="assets/sts3215_03a_v1.stl" />
+    <mesh file="assets/motor_holder_so101_base_v1.stl" />
+    <mesh file="assets/wrist_roll_follower_so101_v1.stl" />
+    <mesh file="assets/moving_jaw_so101_v1.stl" />
+    <mesh file="assets/base_motor_holder_so101_v1.stl" />
+    <mesh file="assets/upper_arm_so101_v1.stl" />
+    <mesh file="assets/wrist_roll_pitch_so101_v2.stl" />
+    <mesh file="assets/under_arm_so101_v1.stl" />
+    <mesh file="assets/rotation_pitch_so101_v1.stl" />
+    <mesh file="assets/motor_holder_so101_wrist_v1.stl" />
+    <mesh file="assets/sts3215_03a_no_horn_v1.stl" />
+    <mesh file="assets/base_so101_v2.stl" />
+    <mesh file="assets/moving_jaw_so101_gripper_v1.stl" />
+    <mesh file="assets/wrist_roll_follower_so101_camera_mount.stl" />
+    
+    <mesh maxhullvert="64" file="assets/wrist_roll_follower_so101_gripper_part0_v1.stl" />
+    <mesh maxhullvert="64" file="assets/moving_jaw_so101_gripper_part0_v1.stl" />
+    <mesh maxhullvert="64" file="assets/moving_jaw_so101_gripper_part1_v1.stl" />
+    <material name="base_motor_holder_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="base_so101_v2_material" rgba="1 0.82 0.12 1" />
+    <material name="sts3215_03a_v1_material" rgba="0.1 0.1 0.1 1" />
+    <material name="waveshare_mounting_plate_so101_v2_material" rgba="1 0.82 0.12 1" />
+    <material name="motor_holder_so101_base_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="rotation_pitch_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="upper_arm_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="under_arm_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="motor_holder_so101_wrist_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="sts3215_03a_no_horn_v1_material" rgba="0.1 0.1 0.1 1.0" />
+    <material name="wrist_roll_pitch_so101_v2_material" rgba="1 0.82 0.12 1" />
+    <material name="wrist_roll_follower_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="moving_jaw_so101_v1_material" rgba="1 0.82 0.12 1" />
+  </asset>
+  <worldbody>
+    <light name="studio_key" pos="-1 -1 2.9" dir="0.4 0.42 -1" directional="true" diffuse="0.8 0.78 0.73" ambient="0.33 0.34 0.34" />
+    <light name="studio_fill" pos="1 0.8 1.7" dir="-0.5 -0.3 -1" directional="true" diffuse="0.42 0.48 0.48" castshadow="false" />
+    <geom name="module_deck" type="box" pos="0 0 -0.023" size="1.23 0.6 0.023" material="deck" class="support" />
+    <geom name="deck_joint_0" type="box" pos="-1.1 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_1" type="box" pos="-0.855555556 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_2" type="box" pos="-0.611111111 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_3" type="box" pos="-0.366666667 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_4" type="box" pos="-0.122222222 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_5" type="box" pos="0.122222222 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_6" type="box" pos="0.366666667 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_7" type="box" pos="0.611111111 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_8" type="box" pos="0.855555556 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="deck_joint_9" type="box" pos="1.1 0 0.0001" size="0.00075 0.59 0.0002" material="deck_seam" />
+    <geom name="main_surface" type="box" pos="0 0 0.638" size="1 0.1 0.002" material="clear_pu" class="support" />
+    <geom name="main_return" type="box" pos="0 0 0.556" size="1 0.1 0.002" material="clear_pu" />
+    <geom name="main_drum0" type="cylinder" fromto="-1 -0.102 0.597 -1 0.102 0.597" size="0.042" material="roller" />
+    <geom name="main_drum1" type="cylinder" fromto="1 -0.102 0.597 1 0.102 0.597" size="0.042" material="roller" />
+    <geom name="main_rail-1" type="box" pos="0 -0.1125 0.595" size="1.033 0.01 0.029" material="steel" />
+    <geom name="main_edge-1" type="box" pos="0 -0.1125 0.629" size="1.033 0.006 0.004" material="dark_metal" />
+    <geom name="main_bearing-1_0" type="box" pos="-1 -0.1185 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="main_shaft-1_0" type="cylinder" fromto="-1 -0.1125 0.597 -1 -0.1425 0.597" size="0.009" material="steel_bright" />
+    <geom name="main_bearing-1_1" type="box" pos="1 -0.1185 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="main_shaft-1_1" type="cylinder" fromto="1 -0.1125 0.597 1 -0.1425 0.597" size="0.009" material="steel_bright" />
+    <geom name="main_rail1" type="box" pos="0 0.1125 0.595" size="1.033 0.01 0.029" material="steel" />
+    <geom name="main_edge1" type="box" pos="0 0.1125 0.629" size="1.033 0.006 0.004" material="dark_metal" />
+    <geom name="main_bearing1_0" type="box" pos="-1 0.1185 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="main_shaft1_0" type="cylinder" fromto="-1 0.1125 0.597 -1 0.1425 0.597" size="0.009" material="steel_bright" />
+    <geom name="main_bearing1_1" type="box" pos="1 0.1185 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="main_shaft1_1" type="cylinder" fromto="1 0.1125 0.597 1 0.1425 0.597" size="0.009" material="steel_bright" />
+    <geom name="main_tie0" type="box" pos="-0.92 0 0.53" size="0.014 0.12 0.013" material="steel" />
+    <geom name="main_idler0" type="cylinder" fromto="-0.92 -0.1 0.62 -0.92 0.1 0.62" size="0.015" material="roller" />
+    <geom name="main_tie1" type="box" pos="-0.306666667 0 0.53" size="0.014 0.12 0.013" material="steel" />
+    <geom name="main_idler1" type="cylinder" fromto="-0.306666667 -0.1 0.62 -0.306666667 0.1 0.62" size="0.015" material="roller" />
+    <geom name="main_tie2" type="box" pos="0.306666667 0 0.53" size="0.014 0.12 0.013" material="steel" />
+    <geom name="main_idler2" type="cylinder" fromto="0.306666667 -0.1 0.62 0.306666667 0.1 0.62" size="0.015" material="roller" />
+    <geom name="main_tie3" type="box" pos="0.92 0 0.53" size="0.014 0.12 0.013" material="steel" />
+    <geom name="main_idler3" type="cylinder" fromto="0.92 -0.1 0.62 0.92 0.1 0.62" size="0.015" material="roller" />
+    <geom name="main_post0" type="box" pos="-0.87 0 0.278" size="0.021 0.024 0.272" material="steel" />
+    <geom name="main_foot0" type="box" pos="-0.87 0 0.014" size="0.05 0.045 0.009" material="dark_metal" />
+    <geom name="main_post1" type="box" pos="0.87 0 0.278" size="0.021 0.024 0.272" material="steel" />
+    <geom name="main_foot1" type="box" pos="0.87 0 0.014" size="0.05 0.045 0.009" material="dark_metal" />
+    <geom name="reject_belt_surface" type="box" pos="0.56 -0.3 0.638" size="0.44 0.105 0.002" material="belt_teal" class="support" />
+    <geom name="reject_belt_return" type="box" pos="0.56 -0.3 0.556" size="0.44 0.105 0.002" material="belt_teal" />
+    <geom name="reject_belt_drum0" type="cylinder" fromto="0.12 -0.4071 0.597 0.12 -0.1929 0.597" size="0.042" material="roller" />
+    <geom name="reject_belt_drum1" type="cylinder" fromto="1 -0.4071 0.597 1 -0.1929 0.597" size="0.042" material="roller" />
+    <geom name="reject_belt_rail-1" type="box" pos="0.56 -0.4175 0.595" size="0.473 0.01 0.029" material="steel" />
+    <geom name="reject_belt_edge-1" type="box" pos="0.56 -0.4175 0.629" size="0.473 0.006 0.004" material="dark_metal" />
+    <geom name="reject_belt_bearing-1_0" type="box" pos="0.12 -0.4235 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="reject_belt_shaft-1_0" type="cylinder" fromto="0.12 -0.4175 0.597 0.12 -0.4475 0.597" size="0.009" material="steel_bright" />
+    <geom name="reject_belt_bearing-1_1" type="box" pos="1 -0.4235 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="reject_belt_shaft-1_1" type="cylinder" fromto="1 -0.4175 0.597 1 -0.4475 0.597" size="0.009" material="steel_bright" />
+    <geom name="reject_belt_rail1" type="box" pos="0.56 -0.1825 0.595" size="0.473 0.01 0.029" material="steel" />
+    <geom name="reject_belt_edge1" type="box" pos="0.56 -0.1825 0.629" size="0.473 0.006 0.004" material="dark_metal" />
+    <geom name="reject_belt_bearing1_0" type="box" pos="0.12 -0.1765 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="reject_belt_shaft1_0" type="cylinder" fromto="0.12 -0.1825 0.597 0.12 -0.1525 0.597" size="0.009" material="steel_bright" />
+    <geom name="reject_belt_bearing1_1" type="box" pos="1 -0.1765 0.595" size="0.034 0.015 0.028" material="bearing" />
+    <geom name="reject_belt_shaft1_1" type="cylinder" fromto="1 -0.1825 0.597 1 -0.1525 0.597" size="0.009" material="steel_bright" />
+    <geom name="reject_belt_tie0" type="box" pos="0.2 -0.3 0.53" size="0.014 0.126 0.013" material="steel" />
+    <geom name="reject_belt_tie1" type="box" pos="0.44 -0.3 0.53" size="0.014 0.126 0.013" material="steel" />
+    <geom name="reject_belt_tie2" type="box" pos="0.68 -0.3 0.53" size="0.014 0.126 0.013" material="steel" />
+    <geom name="reject_belt_tie3" type="box" pos="0.92 -0.3 0.53" size="0.014 0.126 0.013" material="steel" />
+    <geom name="reject_belt_post0" type="box" pos="0.25 -0.3 0.278" size="0.021 0.024 0.272" material="steel" />
+    <geom name="reject_belt_foot0" type="box" pos="0.25 -0.3 0.014" size="0.05 0.045 0.009" material="dark_metal" />
+    <geom name="reject_belt_post1" type="box" pos="0.87 -0.3 0.278" size="0.021 0.024 0.272" material="steel" />
+    <geom name="reject_belt_foot1" type="box" pos="0.87 -0.3 0.014" size="0.05 0.045 0.009" material="dark_metal" />
+    <camera name="top" pos="-0.12 0 1.09" xyaxes="0 -1 0 1 0 0" fovy="20.7777156" resolution="2592 1944" />
+    <geom name="top_lens_barrel" type="cylinder" fromto="-0.12 0 1.092 -0.12 0 1.111" size="0.018" material="rubber" />
+    <body name="top_housing" pos="-0.12 0 1.139" xyaxes="0 -1 0 1 0 0">
+      <geom name="top_camera_case" type="box" pos="0 0 0" size="0.036 0.028 0.028" material="instrument" />
+      <geom name="top_fin0" type="box" pos="0 0 -0.02" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="top_fin1" type="box" pos="0 0 -0.008" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="top_fin2" type="box" pos="0 0 0.004" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="top_fin3" type="box" pos="0 0 0.016" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="top_camera_lamp" type="box" pos="0.03 0.029 0" size="0.003 0.001 0.006" material="light_teal" />
+    </body>
+    <geom name="top_bracket" type="cylinder" fromto="-0.12 0 1.155 -0.12 0.173 1.155" size="0.009" material="steel_bright" />
+    <camera name="oblique" pos="-0.409254424 0 0.984719999" xyaxes="0 -1 0 0.766044443 0 0.64278761" fovy="20.7777156" resolution="2592 1944" />
+    <geom name="oblique_lens_barrel" type="cylinder" fromto="-0.41054 0 0.986252088 -0.422752964 0 1.00080693" size="0.018" material="rubber" />
+    <body name="oblique_housing" pos="-0.440751017 0 1.02225618" xyaxes="0 -1 0 0.766044443 0 0.64278761">
+      <geom name="oblique_camera_case" type="box" pos="0 0 0" size="0.036 0.028 0.028" material="instrument" />
+      <geom name="oblique_fin0" type="box" pos="0 0 -0.02" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="oblique_fin1" type="box" pos="0 0 -0.008" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="oblique_fin2" type="box" pos="0 0 0.004" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="oblique_fin3" type="box" pos="0 0 0.016" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="oblique_camera_lamp" type="box" pos="0.03 0.029 0" size="0.003 0.001 0.006" material="light_teal" />
+    </body>
+    <geom name="oblique_bracket" type="cylinder" fromto="-0.451035619 0 1.03451289 -0.451035619 0.173 1.03451289" size="0.009" material="steel_bright" />
+    <camera name="bottom" pos="-0.12 0 0.19" xyaxes="0 -1 0 -1 0 0" fovy="20.7777156" resolution="2592 1944" />
+    <geom name="bottom_lens_barrel" type="cylinder" fromto="-0.12 0 0.188 -0.12 0 0.169" size="0.018" material="rubber" />
+    <body name="bottom_housing" pos="-0.12 0 0.141" xyaxes="0 -1 0 -1 0 0">
+      <geom name="bottom_camera_case" type="box" pos="0 0 0" size="0.036 0.028 0.028" material="instrument" />
+      <geom name="bottom_fin0" type="box" pos="0 0 -0.02" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="bottom_fin1" type="box" pos="0 0 -0.008" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="bottom_fin2" type="box" pos="0 0 0.004" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="bottom_fin3" type="box" pos="0 0 0.016" size="0.038 0.029 0.0015" material="edge_steel" />
+      <geom name="bottom_camera_lamp" type="box" pos="0.03 0.029 0" size="0.003 0.001 0.006" material="light_teal" />
+    </body>
+    <geom name="bottom_bracket" type="cylinder" fromto="-0.12 0 0.125 -0.12 0.173 0.125" size="0.009" material="steel_bright" />
+    <geom name="optical_post0" type="box" pos="-0.43 0.177 0.735" size="0.013 0.013 0.46" material="steel" />
+    <geom name="optical_base0" type="box" pos="-0.43 0.17 0.274" size="0.03 0.044 0.013" material="bearing" />
+    <geom name="optical_post1" type="box" pos="0.01 0.177 0.735" size="0.013 0.013 0.46" material="steel" />
+    <geom name="optical_base1" type="box" pos="0.01 0.17 0.274" size="0.03 0.044 0.013" material="bearing" />
+    <geom name="optical_top_cross" type="box" pos="-0.21 0.177 1.164" size="0.24 0.012 0.013" material="steel" />
+    <geom name="optical_under_cross" type="box" pos="-0.21 0.177 0.153" size="0.23 0.012 0.013" material="steel" />
+    <geom name="lamp_housing0" type="box" pos="-0.12 -0.145 0.963" size="0.12 0.017 0.009" material="instrument" />
+    <geom name="lamp_diffuser0" type="box" pos="-0.12 -0.145 0.952" size="0.116 0.014 0.002" material="diffuser" />
+    <geom name="lamp_housing1" type="box" pos="-0.12 0.145 0.963" size="0.12 0.017 0.009" material="instrument" />
+    <geom name="lamp_diffuser1" type="box" pos="-0.12 0.145 0.952" size="0.116 0.014 0.002" material="diffuser" />
+    <site name="cal_0" pos="-0.095 0.103 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="calibration_edge0" type="cylinder" fromto="-0.095 0.103 0.64 -0.095 0.053 0.64" size="0.0007" material="calibration" />
+    <site name="cal_1" pos="-0.095 0.053 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="calibration_edge1" type="cylinder" fromto="-0.095 0.053 0.64 -0.045 0.053 0.64" size="0.0007" material="calibration" />
+    <site name="cal_2" pos="-0.045 0.053 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="calibration_edge2" type="cylinder" fromto="-0.045 0.053 0.64 -0.045 0.103 0.64" size="0.0007" material="calibration" />
+    <site name="cal_3" pos="-0.045 0.103 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="calibration_edge3" type="cylinder" fromto="-0.045 0.103 0.64 -0.095 0.103 0.64" size="0.0007" material="calibration" />
+    <site name="inspection_origin" pos="-0.12 0 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <site name="pocket_00" pos="-0.65 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_0_0" type="box" pos="-0.705 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_0_1" type="box" pos="-0.65 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_0_2" type="box" pos="-0.595 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_0" type="box" pos="-0.65 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_0" type="box" pos="-0.65 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_01" pos="-0.49 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_1_0" type="box" pos="-0.545 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_1_1" type="box" pos="-0.49 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_1_2" type="box" pos="-0.435 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_1" type="box" pos="-0.49 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_1" type="box" pos="-0.49 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_02" pos="-0.33 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_2_0" type="box" pos="-0.385 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_2_1" type="box" pos="-0.33 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_2_2" type="box" pos="-0.275 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_2" type="box" pos="-0.33 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_2" type="box" pos="-0.33 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_03" pos="-0.17 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_3_0" type="box" pos="-0.225 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_3_1" type="box" pos="-0.17 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_3_2" type="box" pos="-0.115 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_3" type="box" pos="-0.17 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_3" type="box" pos="-0.17 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_04" pos="-0.01 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_4_0" type="box" pos="-0.065 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_4_1" type="box" pos="-0.01 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_4_2" type="box" pos="0.045 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_4" type="box" pos="-0.01 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_4" type="box" pos="-0.01 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_05" pos="0.15 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_5_0" type="box" pos="0.095 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_5_1" type="box" pos="0.15 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_5_2" type="box" pos="0.205 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_5" type="box" pos="0.15 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_5" type="box" pos="0.15 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_06" pos="0.31 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_6_0" type="box" pos="0.255 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_6_1" type="box" pos="0.31 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_6_2" type="box" pos="0.365 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_6" type="box" pos="0.31 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_6" type="box" pos="0.31 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_07" pos="0.47 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_7_0" type="box" pos="0.415 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_7_1" type="box" pos="0.47 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_7_2" type="box" pos="0.525 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_7" type="box" pos="0.47 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_7" type="box" pos="0.47 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_08" pos="0.63 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_8_0" type="box" pos="0.575 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_8_1" type="box" pos="0.63 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_8_2" type="box" pos="0.685 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_8" type="box" pos="0.63 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_8" type="box" pos="0.63 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <site name="pocket_09" pos="0.79 0.32 0.64" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="buffer_9_0" type="box" pos="0.735 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_9_1" type="box" pos="0.79 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_9_2" type="box" pos="0.845 0.32 0.635" size="0.011 0.11 0.005" material="pocket" class="support" />
+    <geom name="buffer_backstop_9" type="box" pos="0.79 0.437 0.657" size="0.074 0.005 0.02" material="edge_steel" />
+    <geom name="buffer_tag_9" type="box" pos="0.79 0.445 0.646" size="0.022 0.005 0.007" material="light_teal" />
+    <geom name="shelf_rail0" type="box" pos="0.07 0.241 0.602" size="0.803 0.012 0.018" material="steel" />
+    <geom name="shelf_rail1" type="box" pos="0.07 0.41 0.602" size="0.803 0.012 0.018" material="steel" />
+    <geom name="shelf_leg0" type="box" pos="-0.68 0.38 0.301" size="0.021 0.022 0.298" material="steel" />
+    <geom name="shelf_leg1" type="box" pos="0.83 0.38 0.301" size="0.021 0.022 0.298" material="steel" />
+    <geom name="hold_bin_base" type="box" pos="1.105 0 0.467" size="0.09 0.113 0.012" material="pocket" class="support" />
+    <geom name="hold_bin_wall0" type="box" pos="1.105 -0.114 0.525" size="0.094 0.005 0.066" material="edge_steel" />
+    <geom name="hold_bin_wall1" type="box" pos="1.105 0.114 0.525" size="0.094 0.005 0.066" material="edge_steel" />
+    <geom name="hold_bin_far" type="box" pos="1.2 0 0.535" size="0.006 0.119 0.072" material="steel" />
+    <site name="hold_out" pos="1.1 0 0.485" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="reject_bin_base" type="box" pos="1.105 -0.3 0.467" size="0.09 0.113 0.012" material="belt_teal" class="support" />
+    <geom name="reject_bin_wall0" type="box" pos="1.105 -0.414 0.525" size="0.094 0.005 0.066" material="edge_steel" />
+    <geom name="reject_bin_wall1" type="box" pos="1.105 -0.186 0.525" size="0.094 0.005 0.066" material="edge_steel" />
+    <geom name="reject_bin_far" type="box" pos="1.2 -0.3 0.535" size="0.006 0.119 0.072" material="steel" />
+    <site name="reject_out" pos="1.1 -0.3 0.485" size="0.001" group="5" rgba="1 1 1 0" />
+    <geom name="a1_mount" type="box" pos="-0.68 -0.157 0.65" size="0.075 0.026 0.08" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+    <body name="a1_carriage" pos="-0.68 0 0.66543335">
+      <joint name="a1_lift" type="slide" axis="0 0 1" range="0 0.13" damping="10" armature="0.003" />
+      <geom name="a1_shuttle" type="box" pos="0 -0.154 0.006" size="0.045 0.025 0.042" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+      <body name="a1_fork">
+        <joint name="a1_roll" type="hinge" axis="0 1 0" range="0 3.14159265" damping="0.55" armature="0.004" />
+        <geom name="a1_spindle" type="cylinder" fromto="0 -0.158 0 0 -0.102 0" size="0.014" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+        <geom name="a1_yoke" type="box" pos="0 -0.108 -0.010716675" size="0.04 0.01 0.011574009" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+        <geom name="a1_tine0" type="box" pos="-0.03 -0.002 -0.02143335" size="0.005 0.101 0.0016" class="support" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+        <geom name="a1_tine1" type="box" pos="0.03 -0.002 -0.02143335" size="0.005 0.101 0.0016" class="support" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+      </body>
+    </body>
+    <geom name="a2_actuator_case" type="box" pos="0.25 0.222 0.693" size="0.052 0.087 0.038" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+    <body name="a2_shuttle" pos="0.25 0.117 0.668">
+      <joint name="a2_push" type="slide" axis="0 -1 0" range="0 0.405" damping="10" armature="0.003" />
+      <geom name="a2_platen" type="box" pos="0 0.004 0" size="0.071 0.004 0.025" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+      <geom name="a2_guide0" type="cylinder" fromto="-0.031 0.01 0.007 -0.031 0.136 0.007" size="0.005" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+      <geom name="a2_guide1" type="cylinder" fromto="0.031 0.01 0.007 0.031 0.136 0.007" size="0.005" group="4" rgba="0 0 0 0" contype="0" conaffinity="0" />
+    </body>
+    <geom name="a3_gantry_beam" type="box" pos="0.18 0.494 1.22" size="0.96 0.028 0.034" material="steel" />
+    <geom name="a3_gantry_post0" type="box" pos="-0.755 0.494 0.612" size="0.023 0.027 0.607" material="steel" />
+    <geom name="a3_gantry_post1" type="box" pos="1.115 0.494 0.612" size="0.023 0.027 0.607" material="steel" />
+    <body name="a3_x_carriage">
+      <joint name="a3_x" type="slide" axis="1 0 0" range="-0.7 1.12" damping="10" armature="0.003" />
+      <geom name="a3_traveller" type="box" pos="0 0.494 1.22" size="0.042 0.035 0.048" material="teal" />
+      <geom name="a3_cross_arm" type="box" pos="0 0.076 1.247" size="0.019 0.415 0.016" material="steel" />
+      <body name="a3_fork">
+        <joint name="a3_y" type="slide" axis="0 1 0" range="-0.33 0.34" damping="10" armature="0.003" />
+        <geom name="a3_head" type="box" pos="0 0 1.245" size="0.031 0.038 0.031" material="instrument" />
+        <geom name="a3_mast" type="box" pos="0.072 0 0.95" size="0.006 0.008 0.294" material="steel_bright" />
+        <geom name="a3_fork_back" type="box" pos="0.069 0 0.652" size="0.007 0.029 0.009" material="teal" />
+        <geom name="a3_tine0" type="box" pos="0 -0.022 0.644" size="0.07 0.004 0.0015" material="steel_bright" class="support" />
+        <geom name="a3_tine1" type="box" pos="0 0.022 0.644" size="0.07 0.004 0.0015" material="steel_bright" class="support" />
+      <body name="r3_base" pos=".21 -.15 .60" childclass="so101" euler="0 0 3.141592653589793">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
+      
+      <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
+      
+      <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2" material="base_so101_v2_material" />
+      
+      <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+      
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
+      
+      <site group="3" name="r3_baseframe" pos="0 0 0" quat="1 0 0 0" />
+      
+      <body name="r3_shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0">
+        
+        <joint axis="0 0 1" name="r3_shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215" />
+        <inertial pos="-0.0307604 -1.7e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
+        
+        <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+        <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
+        <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
+        
+        <body name="r3_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="1 -1 -1 -1">
+          
+          <joint axis="0 0 1" name="r3_shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215" />
+          <inertial pos="-0.089847 -0.008382 0.018409" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
+          
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
+          <body name="r3_lower_arm" pos="-0.11257 -0.028 0" quat="1 0 0 1">
+            
+            
+            <joint axis="0 0 1" name="r3_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
+            <inertial pos="-0.098070 0.0032438 0.018283" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
+            
+            <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+            
+            <body name="r3_wrist" pos="-0.1349 0.0052 0" quat="1 0 0 -1">
+              
+              <joint axis="0 0 1" name="r3_wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215" />
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
+              
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
+              <body name="r3_gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                
+                <joint axis="0 0 1" name="r3_wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215" />
+                <inertial pos="0.000214 0.000245 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
+                
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+                
+                <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
+                <site group="3" name="r3_gripperframe" pos="0.012 -0.000218 -0.098127" quat="1 0 1 0" />
+                
+                <body name="r3_camera_mount">
+                  <camera name="r3_wrist_cam" mode="fixed" pos="-0.00296 0.05436 -0.05310" quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61" />
+                  <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_camera_mount" material="wrist_roll_follower_so101_v1_material" />
+                  </body>
+                
+                <body name="r3_moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="1 1 0 0">
+                  
+                  <joint axis="0 0 1" name="r3_gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215" />
+                  <inertial pos="-0.001575 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
+                  
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
+                  
+                  </body>
+              <site name="r3_tcp" pos="-0.0081 0 -0.101" size=".002" /><camera name="wrist3" pos="0.01 -.055 -.015" xyaxes="1 0 0 0 .85 .53" fovy="72" /></body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </body>
+    </body>
+    <body name="crab00" pos="-0.87 0 0.642">
+      <freejoint name="crab00_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab00_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab00_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab00_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab00_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab00_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab00_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab00_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab00_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab00_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab00_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab00_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab00_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab00_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab00_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab00_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab00_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab00_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab00_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab00_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab00_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab00_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab00_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab00_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab00_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab00_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab00_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab00_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab00_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab00_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab00_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab00_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab01" pos="3.3 -0.9 0.202">
+      <freejoint name="crab01_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab01_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab01_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab01_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab01_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab01_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab01_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab01_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab01_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab01_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab01_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab01_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab01_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab01_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab01_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab01_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab01_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab01_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab01_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab01_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab01_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab01_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab01_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab01_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab01_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab01_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab01_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab01_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab01_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab01_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab01_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab01_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab02" pos="3.6 -0.9 0.202">
+      <freejoint name="crab02_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab02_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab02_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab02_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab02_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab02_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab02_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab02_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab02_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab02_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab02_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab02_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab02_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab02_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab02_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab02_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab02_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab02_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab02_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab02_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab02_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab02_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab02_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab02_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab02_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab02_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab02_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab02_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab02_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab02_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab02_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab02_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab03" pos="3.9 -0.9 0.202">
+      <freejoint name="crab03_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab03_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab03_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab03_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab03_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab03_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab03_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab03_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab03_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab03_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab03_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab03_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab03_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab03_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab03_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab03_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab03_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab03_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab03_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab03_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab03_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab03_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab03_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab03_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab03_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab03_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab03_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab03_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab03_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab03_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab03_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab03_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab04" pos="4.2 -0.9 0.202">
+      <freejoint name="crab04_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab04_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab04_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab04_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab04_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab04_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab04_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab04_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab04_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab04_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab04_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab04_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab04_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab04_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab04_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab04_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab04_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab04_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab04_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab04_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab04_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab04_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab04_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab04_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab04_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab04_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab04_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab04_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab04_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab04_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab04_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab04_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab05" pos="4.5 -0.9 0.202">
+      <freejoint name="crab05_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab05_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab05_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab05_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab05_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab05_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab05_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab05_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab05_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab05_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab05_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab05_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab05_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab05_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab05_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab05_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab05_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab05_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab05_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab05_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab05_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab05_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab05_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab05_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab05_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab05_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab05_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab05_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab05_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab05_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab05_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab05_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab06" pos="4.8 -0.9 0.202">
+      <freejoint name="crab06_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab06_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab06_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab06_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab06_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab06_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab06_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab06_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab06_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab06_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab06_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab06_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab06_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab06_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab06_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab06_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab06_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab06_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab06_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab06_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab06_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab06_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab06_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab06_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab06_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab06_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab06_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab06_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab06_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab06_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab06_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab06_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab07" pos="5.1 -0.9 0.202">
+      <freejoint name="crab07_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab07_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab07_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab07_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab07_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab07_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab07_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab07_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab07_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab07_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab07_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab07_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab07_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab07_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab07_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab07_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab07_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab07_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab07_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab07_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab07_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab07_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab07_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab07_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab07_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab07_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab07_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab07_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab07_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab07_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab07_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab07_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab08" pos="5.4 -0.9 0.202">
+      <freejoint name="crab08_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab08_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab08_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab08_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab08_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab08_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab08_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab08_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab08_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab08_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab08_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab08_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab08_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab08_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab08_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab08_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab08_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab08_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab08_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab08_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab08_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab08_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab08_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab08_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab08_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab08_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab08_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab08_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab08_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab08_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab08_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab08_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab09" pos="5.7 -0.9 0.202">
+      <freejoint name="crab09_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab09_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab09_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab09_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab09_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab09_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab09_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab09_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab09_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab09_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab09_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab09_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab09_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab09_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab09_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab09_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab09_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab09_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab09_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab09_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab09_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab09_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab09_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab09_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab09_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab09_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab09_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab09_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab09_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab09_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab09_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab09_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <body name="crab10" pos="6 -0.9 0.202">
+      <freejoint name="crab10_free" />
+      <inertial pos="0 0 0.021" mass="0.14" diaginertia="0.00026 0.00014 0.0003" />
+      <geom name="crab10_Carapace_solid_shell" type="mesh" mesh="Carapace_solid_shell" material="mat_Carapace_solid_shell" group="2" />
+      <geom name="crab10_Carapace_spines_and_tubercles" type="mesh" mesh="Carapace_spines_and_tubercles" material="mat_Carapace_spines_and_tubercles" group="2" />
+      <geom name="crab10_Ventral_plates_and_tucked_P5" type="mesh" mesh="Ventral_plates_and_tucked_P5" material="mat_Ventral_plates_and_tucked_P5" group="1" />
+      <geom name="crab10_Rostrum_mouthparts_and_antennae" type="mesh" mesh="Rostrum_mouthparts_and_antennae" material="mat_Rostrum_mouthparts_and_antennae" group="1" />
+      <geom name="crab10_Corneas" type="mesh" mesh="Corneas" material="mat_Corneas" group="1" />
+      <geom name="crab10_L_cheliped_cutter" type="mesh" mesh="L_cheliped_cutter" material="mat_L_cheliped_cutter" group="1" />
+      <geom name="crab10_L_walking_leg_1" type="mesh" mesh="L_walking_leg_1" material="mat_L_walking_leg_1" group="1" />
+      <geom name="crab10_L_walking_leg_2" type="mesh" mesh="L_walking_leg_2" material="mat_L_walking_leg_2" group="1" />
+      <geom name="crab10_L_walking_leg_3" type="mesh" mesh="L_walking_leg_3" material="mat_L_walking_leg_3" group="1" />
+      <geom name="crab10_R_cheliped_crusher" type="mesh" mesh="R_cheliped_crusher" material="mat_R_cheliped_crusher" group="1" />
+      <geom name="crab10_R_walking_leg_1" type="mesh" mesh="R_walking_leg_1" material="mat_R_walking_leg_1" group="1" />
+      <geom name="crab10_R_walking_leg_2" type="mesh" mesh="R_walking_leg_2" material="mat_R_walking_leg_2" group="1" />
+      <geom name="crab10_R_walking_leg_3" type="mesh" mesh="R_walking_leg_3" material="mat_R_walking_leg_3" group="1" />
+      <geom name="crab10_shell_proxy" type="ellipsoid" pos="-0.00108 0 0.02772" size="0.02808 0.02988 0.01116" class="crab_contact" />
+      <geom name="crab10_gauge_proxy_-1" type="capsule" fromto="-0.0054 0.02628 0.02304 -0.0054 0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab10_leg_-1_0_0" type="capsule" fromto="0.01224 0.01872 0.02052 0.04176 0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab10_leg_-1_0_1" type="capsule" fromto="0.04176 0.0612 0.04284 0.054 0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab10_leg_-1_1_0" type="capsule" fromto="0.00036 0.01872 0.02016 0.00648 0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab10_leg_-1_1_1" type="capsule" fromto="0.00648 0.0684 0.04536 -0.00576 0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab10_leg_-1_2_0" type="capsule" fromto="-0.0108 0.01656 0.02016 -0.03528 0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab10_leg_-1_2_1" type="capsule" fromto="-0.03528 0.054 0.03996 -0.06336 0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab10_gauge_proxy_1" type="capsule" fromto="-0.0054 -0.02628 0.02304 -0.0054 -0.03168 0.025272" size="0.00036" class="crab_contact" />
+      <geom name="crab10_leg_1_0_0" type="capsule" fromto="0.01224 -0.01872 0.02052 0.04176 -0.0612 0.04284" size="0.00288" class="crab_contact" />
+      <geom name="crab10_leg_1_0_1" type="capsule" fromto="0.04176 -0.0612 0.04284 0.054 -0.09504 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab10_leg_1_1_0" type="capsule" fromto="0.00036 -0.01872 0.02016 0.00648 -0.0684 0.04536" size="0.00288" class="crab_contact" />
+      <geom name="crab10_leg_1_1_1" type="capsule" fromto="0.00648 -0.0684 0.04536 -0.00576 -0.1116 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab10_leg_1_2_0" type="capsule" fromto="-0.0108 -0.01656 0.02016 -0.03528 -0.054 0.03996" size="0.00288" class="crab_contact" />
+      <geom name="crab10_leg_1_2_1" type="capsule" fromto="-0.03528 -0.054 0.03996 -0.06336 -0.08496 0.000828" size="0.000828" class="crab_contact" />
+      <geom name="crab10_dorsal_knee_stop" type="sphere" pos="0.00648 0.06876 0.050146722" size="0.00072" class="crab_contact" />
+      <site name="crab10_tip_-1" pos="-0.0054 0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+      <site name="crab10_tip_1" pos="-0.0054 -0.03204 0.025272" size="0.001" group="5" rgba="1 1 1 0" />
+    </body>
+    <geom name="inactive_parking_support" type="box" pos="4.72 -0.9 0.186" size="1.56 0.18 0.014" material="dark_metal" class="support" group="5" rgba="0 0 0 0" />
+  <body name="r1_base" pos="-.68 -.37 .67" childclass="so101" euler="0 0 1.5707963267948966">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
+      
+      <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
+      
+      <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2" material="base_so101_v2_material" />
+      
+      <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+      
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
+      
+      <site group="3" name="r1_baseframe" pos="0 0 0" quat="1 0 0 0" />
+      
+      <body name="r1_shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0">
+        
+        <joint axis="0 0 1" name="r1_shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215" />
+        <inertial pos="-0.0307604 -1.7e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
+        
+        <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+        <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
+        <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
+        
+        <body name="r1_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="1 -1 -1 -1">
+          
+          <joint axis="0 0 1" name="r1_shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215" />
+          <inertial pos="-0.089847 -0.008382 0.018409" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
+          
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
+          <body name="r1_lower_arm" pos="-0.11257 -0.028 0" quat="1 0 0 1">
+            
+            
+            <joint axis="0 0 1" name="r1_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
+            <inertial pos="-0.098070 0.0032438 0.018283" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
+            
+            <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+            
+            <body name="r1_wrist" pos="-0.1349 0.0052 0" quat="1 0 0 -1">
+              
+              <joint axis="0 0 1" name="r1_wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215" />
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
+              
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
+              <body name="r1_gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                
+                <joint axis="0 0 1" name="r1_wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215" />
+                <inertial pos="0.000214 0.000245 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
+                
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+                
+                <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
+                <site group="3" name="r1_gripperframe" pos="0.012 -0.000218 -0.098127" quat="1 0 1 0" />
+                
+                <body name="r1_camera_mount">
+                  <camera name="r1_wrist_cam" mode="fixed" pos="-0.00296 0.05436 -0.05310" quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61" />
+                  <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_camera_mount" material="wrist_roll_follower_so101_v1_material" />
+                  </body>
+                
+                <body name="r1_moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="1 1 0 0">
+                  
+                  <joint axis="0 0 1" name="r1_gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215" />
+                  <inertial pos="-0.001575 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
+                  
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
+                  
+                  </body>
+              <site name="r1_tcp" pos="-0.0081 0 -0.101" size=".002" /><camera name="wrist1" pos="0.01 -.055 -.015" xyaxes="1 0 0 0 .85 .53" fovy="72" /></body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  <body name="r2_base" pos="0.46 -0.15 0.6" childclass="so101" euler="0 0 3.141592653589793">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
+      
+      <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
+      
+      <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2" material="base_so101_v2_material" />
+      
+      <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+      
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
+      
+      <site group="3" name="r2_baseframe" pos="0 0 0" quat="1 0 0 0" />
+      
+      <body name="r2_shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0">
+        
+        <joint axis="0 0 1" name="r2_shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215" />
+        <inertial pos="-0.0307604 -1.7e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
+        
+        <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+        <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
+        <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
+        
+        <body name="r2_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="1 -1 -1 -1">
+          
+          <joint axis="0 0 1" name="r2_shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215" />
+          <inertial pos="-0.089847 -0.008382 0.018409" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
+          
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
+          <body name="r2_lower_arm" pos="-0.11257 -0.028 0" quat="1 0 0 1">
+            
+            
+            <joint axis="0 0 1" name="r2_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
+            <inertial pos="-0.098070 0.0032438 0.018283" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
+            
+            <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+            
+            <body name="r2_wrist" pos="-0.1349 0.0052 0" quat="1 0 0 -1">
+              
+              <joint axis="0 0 1" name="r2_wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215" />
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
+              
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
+              <body name="r2_gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                
+                <joint axis="0 0 1" name="r2_wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215" />
+                <inertial pos="0.000214 0.000245 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
+                
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+                
+                <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
+                <site group="3" name="r2_gripperframe" pos="0.012 -0.000218 -0.098127" quat="1 0 1 0" />
+                
+                <body name="r2_camera_mount">
+                  <camera name="r2_wrist_cam" mode="fixed" pos="-0.00296 0.05436 -0.05310" quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61" />
+                  <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_camera_mount" material="wrist_roll_follower_so101_v1_material" />
+                  </body>
+                
+                <body name="r2_moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="1 1 0 0">
+                  
+                  <joint axis="0 0 1" name="r2_gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215" />
+                  <inertial pos="-0.001575 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
+                  
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
+                  
+                  </body>
+              <site name="r2_tcp" pos="-0.0081 0 -0.101" size=".002" /><camera name="wrist2" pos="0.01 -.055 -.015" xyaxes="1 0 0 0 .85 .53" fovy="72" /></body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="a1_lift_drive" joint="a1_lift" kp="1900" kv="65" ctrlrange="0 0.13" />
+    <position name="a1_roll_drive" joint="a1_roll" kp="35" kv="3" ctrlrange="0 3.14159265" />
+    <position name="a2_push_drive" joint="a2_push" kp="1200" kv="65" ctrlrange="0 0.405" />
+    <position name="a3_x_drive" joint="a3_x" kp="2000" kv="65" ctrlrange="-0.7 1.12" />
+    <position name="a3_y_drive" joint="a3_y" kp="1400" kv="65" ctrlrange="-0.33 0.34" />
+  <position class="sts3215" name="r1_shoulder_pan" joint="r1_shoulder_pan" ctrlrange="-1.91986 1.91986" />
+    <position class="sts3215" name="r1_shoulder_lift" joint="r1_shoulder_lift" ctrlrange="-1.74533 1.74533" />
+    <position class="sts3215" name="r1_elbow_flex" joint="r1_elbow_flex" ctrlrange="-1.69 1.69" />
+    <position class="sts3215" name="r1_wrist_flex" joint="r1_wrist_flex" ctrlrange="-1.65806 1.65806" />
+    <position class="sts3215" name="r1_wrist_roll" joint="r1_wrist_roll" ctrlrange="-2.74385 2.84121" />
+    <position class="sts3215" name="r1_gripper" joint="r1_gripper" ctrlrange="-0.17453 1.74533" />
+  <position class="sts3215" name="r2_shoulder_pan" joint="r2_shoulder_pan" ctrlrange="-1.91986 1.91986" />
+    <position class="sts3215" name="r2_shoulder_lift" joint="r2_shoulder_lift" ctrlrange="-1.74533 1.74533" />
+    <position class="sts3215" name="r2_elbow_flex" joint="r2_elbow_flex" ctrlrange="-1.69 1.69" />
+    <position class="sts3215" name="r2_wrist_flex" joint="r2_wrist_flex" ctrlrange="-1.65806 1.65806" />
+    <position class="sts3215" name="r2_wrist_roll" joint="r2_wrist_roll" ctrlrange="-2.74385 2.84121" />
+    <position class="sts3215" name="r2_gripper" joint="r2_gripper" ctrlrange="-0.17453 1.74533" />
+  <position class="sts3215" name="r3_shoulder_pan" joint="r3_shoulder_pan" ctrlrange="-1.91986 1.91986" />
+    <position class="sts3215" name="r3_shoulder_lift" joint="r3_shoulder_lift" ctrlrange="-1.74533 1.74533" />
+    <position class="sts3215" name="r3_elbow_flex" joint="r3_elbow_flex" ctrlrange="-1.69 1.69" />
+    <position class="sts3215" name="r3_wrist_flex" joint="r3_wrist_flex" ctrlrange="-1.65806 1.65806" />
+    <position class="sts3215" name="r3_wrist_roll" joint="r3_wrist_roll" ctrlrange="-2.74385 2.84121" />
+    <position class="sts3215" name="r3_gripper" joint="r3_gripper" ctrlrange="-0.17453 1.74533" />
+  </actuator>
+</mujoco>
