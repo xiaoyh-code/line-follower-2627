@@ -36,12 +36,12 @@
     <default class="sts3215">
       <geom contype="0" conaffinity="0" />
       <joint damping="0.60" frictionloss="0.052" armature="0.028" />
-      
+
       <position kp="998.22" kv="2.731" forcerange="-2.94 2.94" />
     </default>
 
     <default class="backlash">
-      
+
       <joint damping="0.01" frictionloss="0" armature="0.01" limited="true" range="-0.0087267 0.0087267" />
     </default>
   </default>
@@ -118,7 +118,7 @@
     <mesh file="assets/base_so101_v2.stl" />
     <mesh file="assets/moving_jaw_so101_gripper_v1.stl" />
     <mesh file="assets/wrist_roll_follower_so101_camera_mount.stl" />
-    
+
     <mesh maxhullvert="64" file="assets/wrist_roll_follower_so101_gripper_part0_v1.stl" />
     <mesh maxhullvert="64" file="assets/moving_jaw_so101_gripper_part0_v1.stl" />
     <mesh maxhullvert="64" file="assets/moving_jaw_so101_gripper_part1_v1.stl" />
@@ -363,72 +363,72 @@
         <geom name="a3_tine1" type="box" pos="0 0.022 0.644" size="0.07 0.004 0.0015" material="steel_bright" class="support" />
       <body name="r3_base" pos=".21 -.15 .60" childclass="so101" euler="0 0 3.141592653589793">
       <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
-      
+
       <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
-      
+
       <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2" material="base_so101_v2_material" />
-      
+
       <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-      
+
       <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
-      
+
       <site group="3" name="r3_baseframe" pos="0 0 0" quat="1 0 0 0" />
-      
+
       <body name="r3_shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0">
-        
+
         <joint axis="0 0 1" name="r3_shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215" />
         <inertial pos="-0.0307604 -1.7e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
-        
+
         <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
         <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
         <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
-        
+
         <body name="r3_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="1 -1 -1 -1">
-          
+
           <joint axis="0 0 1" name="r3_shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215" />
           <inertial pos="-0.089847 -0.008382 0.018409" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
-          
+
           <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
           <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
           <body name="r3_lower_arm" pos="-0.11257 -0.028 0" quat="1 0 0 1">
-            
-            
+
+
             <joint axis="0 0 1" name="r3_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
             <inertial pos="-0.098070 0.0032438 0.018283" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
-            
+
             <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
             <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
             <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-            
+
             <body name="r3_wrist" pos="-0.1349 0.0052 0" quat="1 0 0 -1">
-              
+
               <joint axis="0 0 1" name="r3_wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215" />
               <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
-              
+
               <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
               <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
               <body name="r3_gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
-                
+
                 <joint axis="0 0 1" name="r3_wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215" />
                 <inertial pos="0.000214 0.000245 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
-                
+
                 <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-                
+
                 <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
                 <site group="3" name="r3_gripperframe" pos="0.012 -0.000218 -0.098127" quat="1 0 1 0" />
-                
+
                 <body name="r3_camera_mount">
                   <camera name="r3_wrist_cam" mode="fixed" pos="-0.00296 0.05436 -0.05310" quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61" />
                   <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_camera_mount" material="wrist_roll_follower_so101_v1_material" />
                   </body>
-                
+
                 <body name="r3_moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="1 1 0 0">
-                  
+
                   <joint axis="0 0 1" name="r3_gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215" />
                   <inertial pos="-0.001575 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
-                  
+
                   <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
-                  
+
                   </body>
               <site name="r3_tcp" pos="-0.0081 0 -0.101" size=".002" /><camera name="wrist3" pos="0.01 -.055 -.015" xyaxes="1 0 0 0 .85 .53" fovy="72" /></body>
             </body>
@@ -826,72 +826,72 @@
     <geom name="inactive_parking_support" type="box" pos="4.72 -0.9 0.186" size="1.56 0.18 0.014" material="dark_metal" class="support" group="5" rgba="0 0 0 0" />
   <body name="r1_base" pos="-.68 -.37 .67" childclass="so101" euler="0 0 1.5707963267948966">
       <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
-      
+
       <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
-      
+
       <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2" material="base_so101_v2_material" />
-      
+
       <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-      
+
       <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
-      
+
       <site group="3" name="r1_baseframe" pos="0 0 0" quat="1 0 0 0" />
-      
+
       <body name="r1_shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0">
-        
+
         <joint axis="0 0 1" name="r1_shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215" />
         <inertial pos="-0.0307604 -1.7e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
-        
+
         <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
         <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
         <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
-        
+
         <body name="r1_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="1 -1 -1 -1">
-          
+
           <joint axis="0 0 1" name="r1_shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215" />
           <inertial pos="-0.089847 -0.008382 0.018409" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
-          
+
           <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
           <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
           <body name="r1_lower_arm" pos="-0.11257 -0.028 0" quat="1 0 0 1">
-            
-            
+
+
             <joint axis="0 0 1" name="r1_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
             <inertial pos="-0.098070 0.0032438 0.018283" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
-            
+
             <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
             <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
             <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-            
+
             <body name="r1_wrist" pos="-0.1349 0.0052 0" quat="1 0 0 -1">
-              
+
               <joint axis="0 0 1" name="r1_wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215" />
               <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
-              
+
               <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
               <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
               <body name="r1_gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
-                
+
                 <joint axis="0 0 1" name="r1_wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215" />
                 <inertial pos="0.000214 0.000245 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
-                
+
                 <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-                
+
                 <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
                 <site group="3" name="r1_gripperframe" pos="0.012 -0.000218 -0.098127" quat="1 0 1 0" />
-                
+
                 <body name="r1_camera_mount">
                   <camera name="r1_wrist_cam" mode="fixed" pos="-0.00296 0.05436 -0.05310" quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61" />
                   <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_camera_mount" material="wrist_roll_follower_so101_v1_material" />
                   </body>
-                
+
                 <body name="r1_moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="1 1 0 0">
-                  
+
                   <joint axis="0 0 1" name="r1_gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215" />
                   <inertial pos="-0.001575 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
-                  
+
                   <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
-                  
+
                   </body>
               <site name="r1_tcp" pos="-0.0081 0 -0.101" size=".002" /><camera name="wrist1" pos="0.01 -.055 -.015" xyaxes="1 0 0 0 .85 .53" fovy="72" /></body>
             </body>
@@ -901,72 +901,72 @@
     </body>
   <body name="r2_base" pos="0.46 -0.15 0.6" childclass="so101" euler="0 0 3.141592653589793">
       <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
-      
+
       <geom type="mesh" class="visual" pos="-0.006365 -9.9e-05 -0.0024" quat="1 1 1 1" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
-      
+
       <geom type="mesh" class="visual" pos="-0.006365 0 -0.0024" quat="1 1 1 1" mesh="base_so101_v2" material="base_so101_v2_material" />
-      
+
       <geom type="mesh" class="visual" pos="0.0263353 0 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-      
+
       <geom type="mesh" class="visual" pos="-0.0309827 -0.000199 0.0474" quat="1 1 1 1" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
-      
+
       <site group="3" name="r2_baseframe" pos="0 0 0" quat="1 0 0 0" />
-      
+
       <body name="r2_shoulder" pos="0.0388353 0 0.0624" quat="0 0 -1 0">
-        
+
         <joint axis="0 0 1" name="r2_shoulder_pan" type="hinge" range="-1.91986 1.91986" class="sts3215" />
         <inertial pos="-0.0307604 -1.7e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
-        
+
         <geom type="mesh" class="visual" pos="-0.030399 0.000422 -0.0417" quat="1 1 1 -1" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
         <geom type="mesh" class="visual" pos="-0.067599 -0.0001778 0.01585" quat="1 1 -1 1" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
         <geom type="mesh" class="visual" pos="0.012201 2.2e-05 0.0464" quat="1 -1 0 0" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
-        
+
         <body name="r2_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="1 -1 -1 -1">
-          
+
           <joint axis="0 0 1" name="r2_shoulder_lift" type="hinge" range="-1.7453293 1.7453293" class="sts3215" />
           <inertial pos="-0.089847 -0.008382 0.018409" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
-          
+
           <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -1 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
           <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
           <body name="r2_lower_arm" pos="-0.11257 -0.028 0" quat="1 0 0 1">
-            
-            
+
+
             <joint axis="0 0 1" name="r2_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
             <inertial pos="-0.098070 0.0032438 0.018283" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
-            
+
             <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
             <geom type="mesh" class="visual" pos="-0.06485 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
             <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-            
+
             <body name="r2_wrist" pos="-0.1349 0.0052 0" quat="1 0 0 -1">
-              
+
               <joint axis="0 0 1" name="r2_wrist_flex" type="hinge" range="-1.658063 1.658063" class="sts3215" />
               <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
-              
+
               <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="1 1 1 -1" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
               <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="1 -1 -1 -1" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
               <body name="r2_gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
-                
+
                 <joint axis="0 0 1" name="r2_wrist_roll" type="hinge" range="-2.7438473 2.8412063" class="sts3215" />
                 <inertial pos="0.000214 0.000245 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
-                
+
                 <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="1 -1 0 0" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
-                
+
                 <geom type="mesh" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
                 <site group="3" name="r2_gripperframe" pos="0.012 -0.000218 -0.098127" quat="1 0 1 0" />
-                
+
                 <body name="r2_camera_mount">
                   <camera name="r2_wrist_cam" mode="fixed" pos="-0.00296 0.05436 -0.05310" quat="0.958280 -0.285792 -0.001556 0.004547" fovy="61" />
                   <geom type="mesh" mass="0.012" class="visual" pos="0 -0.000218 0.00095" quat="0 1 0 0" mesh="wrist_roll_follower_so101_camera_mount" material="wrist_roll_follower_so101_v1_material" />
                   </body>
-                
+
                 <body name="r2_moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="1 1 0 0">
-                  
+
                   <joint axis="0 0 1" name="r2_gripper" type="hinge" range="-0.174533 1.7453292" class="sts3215" />
                   <inertial pos="-0.001575 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
-                  
+
                   <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
-                  
+
                   </body>
               <site name="r2_tcp" pos="-0.0081 0 -0.101" size=".002" /><camera name="wrist2" pos="0.01 -.055 -.015" xyaxes="1 0 0 0 .85 .53" fovy="72" /></body>
             </body>
