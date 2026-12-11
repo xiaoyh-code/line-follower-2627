@@ -1,6 +1,5 @@
 # 循線實驗室
 
-另見 [紅帝王蟹 MuJoCo 分選線與 AI agent 接手指南](examples/king-crab/README.md)。啟動開發伺服器後開啟 `/examples/king-crab/station/`。
 
 
 以 Fusion 裝配 `2627_CAR_v2` 製作嘅課堂循線模擬。MuJoCo WebAssembly 負責物理運算，Three.js 顯示車同賽道。每個瀏覽器分頁有自己嘅模擬。
